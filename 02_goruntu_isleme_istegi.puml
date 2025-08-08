@@ -1,0 +1,70 @@
+@startuml
+
+
+state "Başlangıç" as q0
+state "Ham görüntünün indirilmesi beklendi." as q1
+state "Görüntü indirilemedi." as q2
+state "Görüntünün tekrar indirilmesi denendi." as q3
+state "Görüntü indirildi." as q4
+state "Kullanıcı ham görüntüyü istedi." as q5
+state "Ham görüntü dağıtım aşamasına geçmek üzere hazırlandı." as q6
+state "Kullanıcı ham görüntünün işlenmesini istedi." as q7
+state "Ham görüntünün işlenmesi kabul edildi." as q8
+state "Ham görüntünün işenmesi reddedildi" as q9 : gerekçe gelecek
+state "Görüntü işlenemedi." as q10 : gerekçe gelecek
+state "Görüntü işleme tekrar denendi." as q11
+state "Görüntü işlendi." as q12
+state "Kullanıcı işlenmiş görüntüyü istedi." as q13
+state "İşlenmiş görüntü dağıtım aşamasına geçmek üzere hazırlandı." as q14
+state "Kullanıcı tarafından görüntünün kıymetlendirilmesi beklendi." as q15
+state "Görüntünün kıymetlendirilmesi kabul edildi." as q16
+state "Görüntünün kıymetlendirilmesi reddedili." as q17 : gerekçe gelecek
+state "Kıymetlendirme için operatör atanması beklenildi." as q18
+state "Operatör atanamadı." as q19
+state "Görüntü kıymetlendirilemedi." as q20
+state "Operatör atandı." as q21
+state "Operatör görüntüyü kıymetlendirmedi." as q22 : reject gerekçe gelcek
+state "Operatör görüntünün kıymetlendirilmesini gerekçeyle erteledi." as q23
+state "Operatör görüntüyü kıymetlendiremedi" as q24 : failed
+state "Görüntü operatör tarafından kıymetlendirildi." as q26
+state "İstenen görüntü veya görüntüler için dağıtım aşamasına geçildi." as q27
+
+
+q0 --> q1
+q1 --> q2
+q2 --> q3
+q3 --> q2
+q3 --> q4
+q1 --> q4
+q4 --> q5
+q5 --> q6
+q6 --> q7
+q4 --> q7
+q7 --> q8
+q7 --> q9 : gerekçe gelecek
+q8 --> q10 : gerekçe gelecek
+q10 --> q11
+q11 --> q12
+q8 --> q12
+q12 --> q13
+q13 --> q14
+q14 --> q15
+q12 --> q15
+q15 --> q16
+q15 --> q17 : gerekçe gelecek
+q16 --> q18
+q18 --> q19
+q19 --> q20
+q20 --> q21 : Tekrar operatör atanması beklendi.
+q18 --> q21
+q21 --> q22 : reject, gerekçe gelecek
+q21 --> q24 : failed
+q24 --> q21 : Yeni operatör atandı.
+q21 --> q22
+q22 --> q23
+q23 --> q26 : vakit gelince
+q21 --> q26
+q26 --> q27
+
+
+@enduml

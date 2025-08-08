@@ -1,0 +1,55 @@
+@startuml
+
+
+state "Başlangıç" as q0
+state "Kullanıcı istekte bulundu." as q1
+state "Kullanıcının isteği reddedildi." as q2
+state "Kullanıcının isteği kabul edildi." as q3
+state "Görüntü çekilemez denildi." as q4
+state "Kullanıcıdan çekilmeye uygun yeni bir istek beklenildi. " as q5
+state "Görüntü çekimi planlandı." as q6
+state "Başka bir kullanıcıdan daha öncelikli bir görüntü çekim isteği geldi." as q7
+state "Görüntü çekim planı ertelendi." as q8
+state "Görüntü çekimi planı tamamen iptal edildi." as q9
+state "Kullanıcı görüntü isteğinden vazgeçti." as q10
+state "Plana devam edildi." as q11
+state "Görüntü çekimi kesin olarak planlandı." as q12
+state "İstenilen görüntü, uydudaki teknik bir arıza sebebiyle çekilemedi." as q13
+state "Teknik arıza çözüldü." as q14
+state "Görüntü çekildi." as q15
+state "Teknik arıza çözülemedi." as q16
+
+
+
+[*] --> q0
+q0 --> q1
+q1 --> q2
+q1 --> q3
+q3 --> q4
+q4 --> q5
+q5 --> q1
+q3 --> q6
+q6 --> q7
+q7 --> q8
+q7 --> q9
+q7 --> q10
+q8 --> q11 : Vakit gelince
+q8 --> q10
+q6 --> q11
+q11 --> q12
+q12 --> q13
+q13 --> q14
+q14 --> q15
+q13 --> q16
+q16 --> q8
+q16 --> q9
+q16 --> q10
+
+note right of q9
+
+Kullanıcı yeni bir görüntü isteğinde bulunabilir.
+
+end note
+
+
+@enduml
